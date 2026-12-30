@@ -364,6 +364,21 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .f5-vs span{color:var(--muted);font-weight:600;margin-right:2px}
 .f5-vs s{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--c2);text-decoration-thickness:2px;padding:3px 9px;border-radius:999px;background:var(--tint);font-weight:600;opacity:.85}
 .f5-foot{margin:14px 2px 0;color:var(--muted);font-size:.75rem;text-align:center}
+
+.cmp{padding-block:20px 40px}
+.cmp-wrap{overflow-x:auto;border-radius:24px;background:var(--card);box-shadow:0 18px 40px -26px rgba(20,40,90,.45),inset 0 0 0 1px var(--line)}
+.cmp-t{width:100%;border-collapse:collapse;min-width:760px;font-size:.92rem}
+.cmp-t thead th{text-align:left;padding:14px 16px;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+.cmp-t td,.cmp-t tbody th{padding:12px 16px;vertical-align:middle;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
+.cmp-t tbody tr:last-child td,.cmp-t tbody tr:last-child th{border-bottom:0}
+.cmp-t tbody th{background:linear-gradient(90deg,var(--tint),transparent);width:170px}
+.cmp-mod{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--c2)}
+.cmp-mod i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.cmp-t s{white-space:nowrap;color:var(--muted);text-decoration-color:var(--c2);text-decoration-thickness:2px;font-weight:700}
+.cmp-t td:nth-child(3),.cmp-t tr:not(:has(th)) td:nth-child(2){color:var(--muted)}
+.cmp-c{background:var(--tint);width:34%}
+.cmp-c b{display:block;color:var(--c2);margin-bottom:3px}
+.cmp-c span{color:var(--ink);font-size:.88rem;line-height:1.4}
 /* ---------- logo band ---------- */
 .logos{padding-block:26px 6px}
 .logos p{text-align:center;color:var(--muted);font-weight:600;font-size:.9rem;margin-bottom:14px}
@@ -858,6 +873,18 @@ footer .frow{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
     <p class="f5-foot">Vergelijking op functie. De namen zijn merken van hun eigenaars; Compta is er niet mee verbonden.</p>
   </div>
 </section>
+
+<section id="vergelijking" class="cmp">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">⚖️ Vergelijking</span><h2>Tien tools, <span class="grad">één Compta</span>.</h2><p class="lead">Per onderdeel de tools die ondernemers vandaag naast elkaar gebruiken, en wat daarvan in Compta zit. Eén login, één set gegevens, rechtstreeks naar Octopus.</p></div>
+    <div class="cmp-wrap"><table class="cmp-t">
+      <thead><tr><th>Onderdeel</th><th>Vandaag vaak</th><th>Wat die tool doet</th><th>In Compta</th></tr></thead>
+      <tbody><tr class="f5-home"><th rowspan="2"><span class="cmp-mod"><i></i>Controleren</span></th><td><s>Clearfacts</s></td><td>Documenten en aankoopfacturen verwerken voor de boekhouder</td><td rowspan="2" class="cmp-c"><b>✓ In Compta</b><span>Dashboard, taken en "Klaar voor Octopus": elke uitgave getoetst en klaargezet</span></td></tr><tr class="f5-home"><td><s>Billtobox</s></td><td>Inkomende facturen digitaliseren en doorsturen</td></tr><tr class="f5-in"><th rowspan="2"><span class="cmp-mod"><i></i>Inkomsten</span></th><td><s>Billit</s></td><td>Facturen maken en versturen via Peppol</td><td rowspan="2" class="cmp-c"><b>✓ In Compta</b><span>Facturen via Peppol, betalingen automatisch gekoppeld, klanten en terugkerende facturen</span></td></tr><tr class="f5-in"><td><s>Lucy</s></td><td>Peppol-inbox en e-facturatie</td></tr><tr class="f5-out"><th rowspan="2"><span class="cmp-mod"><i></i>Uitgaven</span></th><td><s>Cashfeed</s></td><td>Bonnetjes en facturen inlezen en betalen</td><td rowspan="2" class="cmp-c"><b>✓ In Compta</b><span>Scan, Peppol en mail binnen, gekoppeld aan bank én kredietkaart, btw-code voorgesteld</span></td></tr><tr class="f5-out"><td><s>Expensify</s></td><td>Onkosten en bonnetjes bijhouden</td></tr><tr class="f5-tax"><th rowspan="2"><span class="cmp-mod"><i></i>Belastingen</span></th><td><s>Accountable</s></td><td>Boekhouding en btw voor zelfstandigen</td><td rowspan="2" class="cmp-c"><b>✓ In Compta</b><span>Btw per kwartaal, raming vennootschapsbelasting, deadlines, klaar voor je boekhouder in Octopus</span></td></tr><tr class="f5-tax"><td><s>Dexxter</s></td><td>Boekhouding en belastingen voor zelfstandigen</td></tr><tr class="f5-car"><th rowspan="2"><span class="cmp-mod"><i></i>Registreren</span></th><td><s>Psngr</s></td><td>Ritten registreren en kilometervergoeding</td><td rowspan="2" class="cmp-c"><b>✓ In Compta</b><span>Ritten en uren registreren, kilometervergoeding en doorfacturatie, ook auteursrechten</span></td></tr><tr class="f5-car"><td><s>Creative Shelter</s></td><td>Auteursrechten factureren als freelancer</td></tr></tbody>
+    </table></div>
+    <p class="f5-foot">Vergelijking op functie, op basis van de publieke informatie van elke tool. De namen zijn merken van hun eigenaars; Compta is er niet mee verbonden.</p>
+  </div>
+</section>
+
 
 <div class="logos">
   <div class="wrap"><p>Werkt samen met de tools die je al gebruikt</p></div>
