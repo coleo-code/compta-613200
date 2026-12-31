@@ -942,9 +942,9 @@ nav .brand{transition:opacity .35s ease}
 
 <section id="flow">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">🔀 De flow</span><h2>Compta en Octopus, zij aan zij.</h2><p class="lead">Compta verzamelt en controleert, Octopus boekt. Ze praten in twee richtingen via hun API: Compta levert boekingen met bijlage aan, Octopus stuurt de Peppol-facturen terug. PSD2 stuurt Compta zelf aan via de API van Enable Banking.</p></div>
+    <div class="sec-head"><span class="eyebrow">🔀 De flow</span><h2>Compta en Octopus, zij aan zij.</h2><p class="lead">Compta verzamelt en controleert, Octopus boekt. Ze praten in twee richtingen via hun API: Compta levert boekingen met bijlage aan, Octopus stuurt de Peppol-facturen terug. Je bank levert de CODA-uittreksels met één klik, gratis en zonder tussenpartij.</p></div>
     <figure class="flow" style="margin:0" aria-label="Flow: bronnen naar Compta, naar Octopus, naar de overheid">
-      <svg id="flowsvg" role="img" aria-labelledby="flowdesc"><desc id="flowdesc">Banken via CODA, de kaartafrekening, documenten, het sociaal secretariaat en nieuwe bronnen lopen naar Compta. Boven Compta staat PSD2, dat Compta via de API aanstuurt. Compta en Octopus staan even groot naast elkaar en wisselen in twee richtingen uit via de API: boekingen met bijlagen naar Octopus, Peppol-facturen terug naar Compta. Octopus is verbonden met het Peppol-netwerk en levert verkoopfacturen aan de klant, de btw-aangifte aan Intervat, de jaarrekening aan de Nationale Bank en het dossier aan de boekhouder.</desc></svg>
+      <svg id="flowsvg" role="img" aria-labelledby="flowdesc"><desc id="flowdesc">Banken via CODA, de kaartafrekening, documenten, het sociaal secretariaat en nieuwe bronnen lopen naar Compta. Boven Compta staat je bank, die de CODA-uittreksels met één klik aanlevert. In Compta zitten de vijf onderdelen: controleren, inkomsten, uitgaven, belastingen en registreren. Compta en Octopus staan even groot naast elkaar en wisselen in twee richtingen uit via de API: boekingen met bijlagen naar Octopus, Peppol-facturen terug naar Compta. Octopus is verbonden met het Peppol-netwerk en levert verkoopfacturen aan de klant, de btw-aangifte aan Intervat, de jaarrekening aan de Nationale Bank en het dossier aan de boekhouder.</desc></svg>
       <div class="flow-legend"><span><i class="lg"></i>Vandaag gekoppeld</span><span><i class="lg d"></i>Volgende bronnen</span></div>
     </figure>
   </div>
@@ -1257,7 +1257,7 @@ nav .brand{transition:opacity .35s ease}
 (() => {
   const L = [
     ['argenta','Argenta','Bank'],['kbc','KBC','Bank'],['belfius','Belfius','Bank'],['ing','ING','Bank'],['bnp','BNP Paribas Fortis','Bank'],['crelan','Crelan','Bank'],['revolut','Revolut','Bank'],
-    ['mastercard','Mastercard','Kaart'],['codabox','CodaBox','CODA'],['enablebanking','Enable Banking','PSD2'],['peppol','Peppol','e-facturatie'],
+    ['mastercard','Mastercard','Kaart'],['peppol','Peppol','e-facturatie'],
     ['gmail','Gmail','Documenten'],['octopus','Octopus','Boekhouding'],['partena','Partena','Sociaal secretariaat'],['myminfin','MyMinfin','Intervat'],['nbb','Nationale Bank','Jaarrekening']
   ];
   /* enkel logo's die echt in logos/ staan (met toestemming); de rest wordt een naamkaartje, zonder 404's */
@@ -1371,7 +1371,7 @@ nav .brand{transition:opacity .35s ease}
     send: 'M4 12l16-8-6 16-3-7z'
   };
   const inputs = [
-    { t: 'Banken', s: 'CODA via CodaBox', s2: 'Argenta · KBC · Belfius · ING', ic: 'bank' },
+    { t: 'Banken', s: 'CODA-uittreksels', s2: 'Argenta · KBC · Belfius · ING', ic: 'bank' },
     { t: 'Kaart', s: 'Mastercard-uitgavenstaat', m: 'Uitgavenstaat', ic: 'card' },
     { t: 'Documenten', s: 'Scan · mail · portalen', ic: 'doc' },
     { t: 'Sociaal secretariaat', m: 'Lonen', s: 'Bijdragen en lonen', ic: 'people', future: true },
@@ -1384,7 +1384,7 @@ nav .brand{transition:opacity .35s ease}
     { t: 'Belastingaangifte', s: 'Biztax · Tax-on-web', ic: 'doc' },
     { t: 'Je boekhouder', s: 'Afpunten en afsluiten', ic: 'user' }
   ];
-  const cChecks = ['Betaling ↔ bewijs gekoppeld', 'Betaalwijze herkend', 'Btw-code voorgesteld', 'Klaar voor Octopus'];
+  const cChecks = [['Controleren','#e0559b'], ['Inkomsten','#1fa66a'], ['Uitgaven','#e0503f'], ['Belastingen','#7a5af5'], ['Registreren','#2f7bf0']];
   const oChecks = ['Aankoop- en verkoopdagboek', 'Peppol in en uit', 'Btw-aangifte', 'Jaarrekening'];
 
   function node(x, y, w, h, n) {
@@ -1428,7 +1428,8 @@ nav .brand{transition:opacity .35s ease}
       const ry = y + 122 + i * 29;
       const row = el('g', {}, g);
       el('rect', { x: x + 14, y: ry, width: w - 28, height: 23, rx: 11.5, class: 'core-row' }, row);
-      txt('✓  ' + c, { x: x + 26, y: ry + 15.5, class: 'core-chk' }, row);
+      if (isC) { el('circle', { cx: x + 29, cy: ry + 11.5, r: 5, style: `fill:${c[1]};stroke:rgba(255,255,255,.9);stroke-width:1.5` }, row); txt(c[0], { x: x + 42, y: ry + 15.5, class: 'core-chk' }, row); }
+      else txt('✓  ' + c, { x: x + 26, y: ry + 15.5, class: 'core-chk' }, row);
       if (!reduce) el('animate', { attributeName: 'opacity', values: '.5;1;1;.5', keyTimes: '0;.12;.6;1', dur: '4.8s', begin: (i * 1.2 + (isC ? 0 : .6)) + 's', repeatCount: 'indefinite' }, row);
     });
   }
@@ -1460,7 +1461,7 @@ nav .brand{transition:opacity .35s ease}
     const W = 1160, Hh = 640;
     svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
     defs();
-    const bw = 224, bh = 250, by = 200, cx = 296, ox = 640;
+    const bw = 224, bh = 280, by = 190, cx = 296, ox = 640;
     const iw = 236, ih = 64, ig = 20, ix = 4, iy0 = by + bh / 2 - (5 * ih + 4 * ig) / 2;
     const gx = 916, gw = 240, gh = ih, gg = ig, gy0 = iy0;
     // top: PSD2 boven Compta, Peppol boven Octopus
@@ -1486,9 +1487,9 @@ nav .brand{transition:opacity .35s ease}
     mcp(mxx, my, mw, mh);
     // nodes
     inputs.forEach((n, i) => node(ix, iy0 + i * (ih + ig), iw, ih, n));
-    node(cx, ty, tw, th, { t: 'PSD2', s: 'Enable Banking', s2: 'Compta stuurt via de API', ic: 'plug' });
+    node(cx, ty, tw, th, { t: 'Je bank', s: 'CODA met één klik', s2: 'gratis, zonder tussenpartij', ic: 'plug' });
     node(ox, ty, tw, th, { t: 'Peppol-netwerk', s: 'Facturen in en uit', s2: 'via Octopus', ic: 'net' });
-    pill(cx + bw / 2, by - 14, 'API');
+    pill(cx + bw / 2, by - 14, 'CODA');
     pill(ox + bw / 2, by - 14, 'Peppol');
     big(cx, by, bw, bh, 'c');
     big(ox, by, bw, bh, 'o');
@@ -1498,11 +1499,11 @@ nav .brand{transition:opacity .35s ease}
     txt('NIEUWE LAAG', { x: (cx + bw + ox) / 2, y: by + bh + 58, 'text-anchor': 'middle', class: 'colh' });
   }
   function drawTall() {
-    svg.setAttribute('viewBox', '0 0 400 1460');
+    svg.setAttribute('viewBox', '0 0 400 1490');
     defs();
     const cw2 = 188, ih = 70, gx2 = 8, gap = 8;
-    const all = [{ t: 'PSD2', s: 'Enable Banking', m: 'Enable Banking', ic: 'plug' }, ...inputs];
-    const bw = 300, bh = 250, bx = 50, cy = 300, oy = 760;
+    const all = [{ t: 'Je bank', s: 'CODA met één klik', m: 'CODA met één klik', ic: 'plug' }, ...inputs];
+    const bw = 300, bh = 280, bx = 50, cy = 300, oy = 790;
     all.forEach((n, i) => { const col = i % 2, row = Math.floor(i / 2); const x = gx2 + col * (cw2 + gap) + cw2 / 2, y = 8 + row * (ih + gap) + ih; wire(V(x, y, bx + 40 + i * 44, cy), { future: n.future, i }); });
     wire(`M325 ${oy} L325 ${cy + bh}`, { i: 6, dur: 2, arrow: true, pink: true });
     wire(`M75 ${cy + bh} L75 ${oy}`, { i: 5, dur: 2, arrow: true, ok: true });
