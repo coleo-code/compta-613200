@@ -770,6 +770,10 @@ footer .frow{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .be-flag{width:20px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .pill-be b{color:var(--ink)}
 .pill .be-flag{width:18px;height:12px}
+.pill-a{text-decoration:none;cursor:pointer;transition:box-shadow .18s,color .18s,transform .18s}
+.pill-a i{font-style:normal;font-weight:800;color:var(--accent);margin-left:2px;transition:transform .18s}
+.pill-a:hover,.pill-a:focus-visible{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent),0 8px 18px -12px var(--accent)}
+.pill-a:hover i,.pill-a:focus-visible i{transform:translateX(3px)}
 </style>
 
 <div class="ghost" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
@@ -819,7 +823,7 @@ footer .frow{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
         </svg>
         <span class="hb-word">Compta</span>
       </div>
-      <div class="pills hero-pills"><span class="pill"><span class="dot"></span>Pre-boekhouding voor Octopus · app én web</span><span class="pill">🏢 Managementvennootschappen met Octopus</span><span class="pill">💼 Voor de consultant, freelancer en ondernemer</span><span class="pill">🇧🇪 100% Belgisch, onafhankelijk &amp; gespecialiseerd</span></div>
+      <div class="pills hero-pills"><a class="pill pill-a" href="#flow"><span class="dot"></span>Pre-boekhouding voor Octopus · app én web<i aria-hidden="true">›</i></a><a class="pill pill-a" href="faq.html#voorwie">🏢 Managementvennootschappen met Octopus<i aria-hidden="true">›</i></a><a class="pill pill-a" href="#jij">💼 Voor de consultant, freelancer en ondernemer<i aria-hidden="true">›</i></a><a class="pill pill-a" href="faq.html#onafhankelijk">🇧🇪 100% Belgisch, onafhankelijk &amp; gespecialiseerd<i aria-hidden="true">›</i></a></div>
       <p class="baseline">Your accounting companion</p>
       <h1>Je administratie, <span class="grad">vrolijk op orde</span> gezet voor ze geboekt wordt.</h1>
       <p class="lead"><b style="color:var(--ink)">Dé tool voor vennootschappen die via Octopus met hun boekhouder samenwerken.</b> Compta haalt je bank, kaart, facturen en kastickets samen. Het koppelt alles, kiest de btw-code en zet het klaar voor Octopus. Voor onderweg is er de app. Zit je achter je laptop, dan heb je een volledig platform.</p>
