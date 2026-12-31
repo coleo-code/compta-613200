@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html class="intro" lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -197,10 +197,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .hb-full{opacity:0;animation:hbFade .25s 2.4s linear forwards}
 .hb-word{font:800 clamp(2.4rem,5vw,3.6rem)/1 var(--f-display);letter-spacing:-.03em;color:var(--ink);opacity:0;transform:translateX(-14px);animation:hlIn .7s 2.35s cubic-bezier(.2,.9,.3,1) forwards}
 .hero-pills .pill{opacity:0;transform:translateY(10px);animation:hlIn .55s cubic-bezier(.2,.9,.3,1) forwards}
-.hero-pills .pill:nth-child(1){animation-delay:3s}.hero-pills .pill:nth-child(2){animation-delay:3.15s}.hero-pills .pill:nth-child(3){animation-delay:3.3s}.hero-pills .pill:nth-child(4){animation-delay:3.45s}
+.hero-pills .pill:nth-child(1){animation-delay:3.75s}.hero-pills .pill:nth-child(2){animation-delay:3.85s}.hero-pills .pill:nth-child(3){animation-delay:3.95s}.hero-pills .pill:nth-child(4){animation-delay:4.05s}
 .hero-copy>.baseline,.hero-copy>h1,.hero-copy>.lead,.hero-copy>.cta-row,.hero-copy>.live-note{opacity:0;transform:translateY(12px);animation:hlIn .7s cubic-bezier(.2,.9,.3,1) forwards}
-.hero-right,.hero .stage{opacity:0;animation:hbFade .9s 3.6s ease forwards}
-.hero-copy>.baseline{animation-delay:3.55s}.hero-copy>h1{animation-delay:3.65s}.hero-copy>.lead{animation-delay:3.8s}.hero-copy>.cta-row{animation-delay:3.9s}.hero-copy>.live-note{animation-delay:4s}
+.hero-right,.hero .stage{opacity:0;animation:hbFade .9s 4s ease forwards}
+.hero-copy>.baseline{animation-delay:4.1s}.hero-copy>h1{animation-delay:4.2s}.hero-copy>.lead{animation-delay:4.3s}.hero-copy>.cta-row{animation-delay:4.4s}.hero-copy>.live-note{animation-delay:4.5s}
 @keyframes hbDraw{to{stroke-dashoffset:0}}
 @keyframes hbEye{to{transform:scale(1)}}
 @keyframes hbFade{to{opacity:1}}
@@ -213,7 +213,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
 .mini-stats{display:flex;flex-wrap:wrap;gap:10px}
 .mini-stats span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:8px 12px;font-size:.88rem;box-shadow:var(--shadow)}
 .mini-stats b{font-family:var(--f-display)}
-.hero-right{display:grid;gap:18px;align-self:stretch;align-content:space-between}
+.hero-right{display:grid;gap:16px;align-self:start;align-content:start}
 .hero-right .mini-stats{justify-content:flex-end}
 @media (max-width:960px){.hero-right .mini-stats{justify-content:flex-start}}
 
@@ -774,6 +774,21 @@ footer .frow{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .pill-a i{font-style:normal;font-weight:800;color:var(--accent);margin-left:2px;transition:transform .18s}
 .pill-a:hover,.pill-a:focus-visible{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent),0 8px 18px -12px var(--accent)}
 .pill-a:hover i,.pill-a:focus-visible i{transform:translateX(3px)}
+
+/* intro: groot logo vliegt naar de menubalk */
+.hero .wrap{align-items:start}
+html.intro nav .brand{opacity:0}
+nav .brand{transition:opacity .35s ease}
+.hero-brand{transform-origin:0 0;will-change:transform,opacity;position:relative;z-index:70}
+
+.hero-brand.gone{display:none}
+.hero-copy .hero-brand.shrink{transition:height .75s cubic-bezier(.65,0,.25,1) .1s,margin .75s cubic-bezier(.65,0,.25,1) .1s;margin:0!important}
+.hb-clone{transform-origin:0 0;transition:transform .85s cubic-bezier(.65,0,.25,1),opacity .3s ease .6s}
+.hb-clone.go{opacity:0}
+.hb-clone *{animation:none!important;opacity:1!important;transform:none!important}
+.hb-clone .hb-mark{transform:none!important}
+.hero .stage{margin-top:6px}
+.ag-quote{margin:0}
 </style>
 
 <div class="ghost" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
@@ -884,7 +899,7 @@ footer .frow{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
       <div class="ot-b f5-home" style="left:12.61%;top:68.95%;--d:0.00s"><span class="f5-ico"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Controleren</b></div><div class="ot-b f5-in" style="left:29.13%;top:86.84%;--d:0.35s"><span class="f5-ico"><svg viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><b>Inkomsten</b></div><div class="ot-b f5-out" style="left:50.00%;top:92.63%;--d:0.70s"><span class="f5-ico"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><b>Uitgaven</b></div><div class="ot-b f5-tax" style="left:70.87%;top:86.84%;--d:1.05s"><span class="f5-ico"><svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><b>Belastingen</b></div><div class="ot-b f5-car" style="left:87.39%;top:68.95%;--d:1.40s"><span class="f5-ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><b>Registreren</b></div>
     </div></div>
     <div class="f5-grid"><article class="f5 f5-home"><span class="f5-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Controleren</h3><p class="f5-sub">Je volledige dashboard</p><ul><li>Winst, omzet en kosten in één overzicht</li><li>Je taken: wat je vandaag nog moet doen</li><li>Klaar voor Octopus: zie meteen wat ontbreekt</li></ul><div class="f5-vs"><span>In plaats van:</span><s>Clearfacts</s><s>Billtobox</s></div></article><article class="f5 f5-in"><span class="f5-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><h3>Inkomsten</h3><p class="f5-sub">Alles van je inkomsten</p><ul><li>Facturen maken en uitgaand via Peppol</li><li>Betalingen koppelen zich aan je facturen</li><li>Klanten, prijslijst en terugkerende facturen</li></ul><div class="f5-vs"><span>In plaats van:</span><s>Billit</s><s>Lucy</s></div></article><article class="f5 f5-out"><span class="f5-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><h3>Uitgaven</h3><p class="f5-sub">Alles gekoppeld</p><ul><li>Bank én kredietkaart, automatisch gekoppeld</li><li>Scannen of opladen, Peppol komt vanzelf</li><li>Btw-code en categorie worden voorgesteld</li></ul><div class="f5-vs"><span>In plaats van:</span><s>Cashfeed</s><s>Expensify</s></div></article><article class="f5 f5-tax"><span class="f5-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><h3>Belastingen</h3><p class="f5-sub">Je volgende stap</p><ul><li>Btw per kwartaal: wat je mag verwachten</li><li>Je winst en afschrijvingen</li><li>Deadlines, aangiftes en jaarafsluiting</li></ul><div class="f5-vs"><span>In plaats van:</span><s>Accountable</s><s>Dexxter</s></div></article><article class="f5 f5-car"><span class="f5-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span><h3>Registreren</h3><p class="f5-sub">Wat je doorfactureert</p><ul><li>Ritten registreren om door te factureren (uren: binnenkort)</li><li>Kilometervergoeding meteen berekend</li><li>Ook auteursrechten en andere vergoedingen</li></ul><div class="f5-vs"><span>In plaats van:</span><s>Psngr</s><s>Creative Shelter</s></div></article></div>
-    <div class="t1"><div class="t1-l"><span class="t1-ey">Versplinterd landschap</span><div class="t1-pile"><a class="f5-in" href="faq.html#vs-billit"><s>Billit</s></a><a class="t1-g" href="faq.html#vergelijk"><s>Visma</s></a><a class="f5-car" href="faq.html#vs-psngr"><s>Psngr</s></a><a class="f5-home" href="faq.html#vs-clearfacts"><s>Clearfacts</s></a><a class="f5-tax" href="faq.html#vs-dexxter"><s>Dexxter</s></a><a class="f5-out" href="faq.html#vs-expensify"><s>Expensify</s></a><a class="t1-g" href="faq.html#vergelijk"><s>Wolters Kluwer</s></a><a class="f5-in" href="faq.html#vs-lucy"><s>Lucy</s></a><a class="f5-home" href="faq.html#vs-okioki"><s>OkiOki</s></a><a class="f5-car" href="faq.html#vs-creative-shelter"><s>Creative Shelter</s></a><a class="f5-out" href="faq.html#vs-cashfeed"><s>Cashfeed</s></a><a class="f5-tax" href="faq.html#vs-accountable"><s>Accountable</s></a><a class="f5-home" href="faq.html#vs-billtobox"><s>Billtobox</s></a><a class="f5-tax" href="faq.html#vs-die-van-de-boekhouding"><s>Die van de Boekhouding</s></a></div></div><div class="t1-one"><span class="t1-lg"><i class="ot-ring"></i><img class="t1-logo" alt=""></span><div><b>Allemaal in Compta</b><span>Eén app, één login.<br>Rechtstreeks naar Octopus.</span><a href="faq.html#vergelijk">Volledige vergelijking →</a></div></div></div>
+    <div class="t1"><div class="t1-l"><span class="t1-ey">Versplinterd landschap</span><div class="t1-pile"><a class="f5-in" href="faq.html#vs-billit"><s>Billit</s></a><a class="t1-g" href="faq.html#onafhankelijk"><s>Visma</s></a><a class="f5-car" href="faq.html#vs-psngr"><s>Psngr</s></a><a class="f5-home" href="faq.html#vs-clearfacts"><s>Clearfacts</s></a><a class="f5-tax" href="faq.html#vs-dexxter"><s>Dexxter</s></a><a class="f5-out" href="faq.html#vs-expensify"><s>Expensify</s></a><a class="t1-g" href="faq.html#onafhankelijk"><s>Wolters Kluwer</s></a><a class="f5-in" href="faq.html#vs-lucy"><s>Lucy</s></a><a class="t1-g" href="faq.html#onafhankelijk"><s>Yuki</s></a><a class="f5-home" href="faq.html#vs-okioki"><s>OkiOki</s></a><a class="f5-car" href="faq.html#vs-creative-shelter"><s>Creative Shelter</s></a><a class="f5-out" href="faq.html#vs-cashfeed"><s>Cashfeed</s></a><a class="t1-g" href="faq.html#onafhankelijk"><s>Exact</s></a><a class="f5-tax" href="faq.html#vs-accountable"><s>Accountable</s></a><a class="f5-home" href="faq.html#vs-billtobox"><s>Billtobox</s></a><a class="f5-tax" href="faq.html#vs-die-van-de-boekhouding"><s>Die van de Boekhouding</s></a></div></div><div class="t1-one"><span class="t1-lg"><i class="ot-ring"></i><img class="t1-logo" alt=""></span><div><b>Allemaal in Compta</b><span>Eén app, één login.<br>Rechtstreeks naar Octopus.</span><a href="faq.html#vergelijk">Volledige vergelijking →</a></div></div></div>
     <p class="f5-foot">Vergelijking op functie. De namen zijn merken van hun eigenaars; Compta is er niet mee verbonden.</p>
   </div>
 </section>
@@ -1546,4 +1561,12 @@ m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
 document.querySelectorAll('.ndd-m a').forEach(a=>a.addEventListener('click',()=>document.activeElement&&document.activeElement.blur()));
 const links=[...document.querySelectorAll('.navlinks a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id='#'+e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===id));document.querySelectorAll('.ndd').forEach(d=>d.classList.toggle('on',!!d.querySelector('a[href="'+id+'"]')))}),{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s));})();
-</script><script>(()=>{const a=document.querySelector('.ot-core img'),b=document.querySelector('.t1-logo');if(a&&b)b.src=a.src;else if(b)b.parentNode.style.display='none'})();</script>
+</script><script>(()=>{const a=document.querySelector('.ot-core img'),b=document.querySelector('.t1-logo');if(a&&b)b.src=a.src;else if(b)b.parentNode.style.display='none'})();</script><script>(()=>{const h=document.documentElement,b=document.querySelector('.hero-brand'),n=document.querySelector('nav .brand img');if(!b||!n){h.classList.remove('intro');return}
+const done=()=>{b.classList.add('gone');h.classList.remove('intro')};
+if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||scrollY>200){done();return}
+setTimeout(()=>{const r=b.getBoundingClientRect(),m=b.querySelector('.hb-mark').getBoundingClientRect(),t=n.getBoundingClientRect();
+const c=b.cloneNode(true);c.removeAttribute('id');c.classList.add('hb-clone');const sv=c.querySelector('.hb-mark'),im=new Image();im.src=b.querySelector('.hb-mark image').getAttribute('href');im.alt='';im.style.cssText='width:'+m.width+'px;height:'+m.height+'px;flex:none;display:block';sv.replaceWith(im);Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:9999,pointerEvents:'none'});document.body.appendChild(c);
+b.style.height=r.height+'px';b.style.visibility='hidden';b.offsetHeight;b.classList.add('shrink');b.style.height='0px';
+const k=t.height/m.height,dx=t.left-m.left,dy=t.top-m.top;c.offsetHeight;
+c.style.transform=`translate(${dx}px,${dy}px) scale(${k})`;c.classList.add('go');
+setTimeout(()=>h.classList.remove('intro'),700);setTimeout(()=>{c.remove();done()},1100)},3000)})();</script>
