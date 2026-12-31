@@ -1385,7 +1385,7 @@ nav .brand{transition:opacity .35s ease}
     { t: 'Je boekhouder', s: 'Afpunten en afsluiten', ic: 'user' }
   ];
   const cChecks = [['Controleren','#e0559b'], ['Inkomsten','#1fa66a'], ['Uitgaven','#e0503f'], ['Belastingen','#7a5af5'], ['Registreren','#2f7bf0']];
-  const oChecks = ['Aankoop- en verkoopdagboek', 'Peppol in en uit', 'Btw-aangifte', 'Jaarrekening'];
+  const oChecks = ['Aankopen', 'Verkopen', 'Bank en afpunten', 'Btw-aangifte', 'Jaarrekening'];
 
   function node(x, y, w, h, n) {
     const g = el('g');
@@ -1429,7 +1429,7 @@ nav .brand{transition:opacity .35s ease}
       const row = el('g', {}, g);
       el('rect', { x: x + 14, y: ry, width: w - 28, height: 23, rx: 11.5, class: 'core-row' }, row);
       if (isC) { el('circle', { cx: x + 29, cy: ry + 11.5, r: 5, style: `fill:${c[1]};stroke:rgba(255,255,255,.9);stroke-width:1.5` }, row); txt(c[0], { x: x + 42, y: ry + 15.5, class: 'core-chk' }, row); }
-      else txt('✓  ' + c, { x: x + 26, y: ry + 15.5, class: 'core-chk' }, row);
+      else { txt('✓', { x: x + 25, y: ry + 15.5, class: 'core-chk' }, row); txt(c, { x: x + 42, y: ry + 15.5, class: 'core-chk' }, row); }
       if (!reduce) el('animate', { attributeName: 'opacity', values: '.5;1;1;.5', keyTimes: '0;.12;.6;1', dur: '4.8s', begin: (i * 1.2 + (isC ? 0 : .6)) + 's', repeatCount: 'indefinite' }, row);
     });
   }
